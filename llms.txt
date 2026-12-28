@@ -1,0 +1,40 @@
+# Rank and Border Rank of Centred Lattice Ball Tensors
+
+> Flattening, tensor-train, tensor and symmetric border, CP, and weighted Waring ranks of centred Euclidean lattice ball indicator tensors $T_{d,R}$ across dimensions $d \ge 3$, plus arbitrary-field CP lower bounds for boundary-nonzero fillings.
+
+- **Author:** Joshua Blake Smith (ORCID: https://orcid.org/0009-0002-2220-1287)
+- **Published:** 2026-12-27 (Version 1)
+- **DOI:** https://doi.org/10.5281/zenodo.25700937
+- **License:** CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+- **Lean 4 verification:** 3,491 theorems formally verified in Lean 4 (Mathlib v4.33.1, standard axioms only), with Landau's two-square asymptotic and the Alexander-Hirschowitz theorem cited as external results.
+
+## Recommended files for AI readers
+
+- **Full text in clean Markdown (recommended for AI):** https://joshbla.github.io/lattice-ball-tensors/paper.md
+- **Standalone LaTeX source (with inlined figures and bibliography):** https://joshbla.github.io/lattice-ball-tensors/paper.tex
+- **Published PDF (canonical version to cite):** https://joshbla.github.io/lattice-ball-tensors/paper.pdf
+- **Web edition (HTML):** https://joshbla.github.io/lattice-ball-tensors/
+- **Zenodo record:** https://doi.org/10.5281/zenodo.25700937
+- **Lean 4 proofs and verification scripts:** https://github.com/joshbla/lattice-ball-tensors
+
+## Model and default sampling convention
+
+For integers $d, R \ge 1$ with $N = R^2$, the centred closed Euclidean lattice ball indicator tensor $T_{d,R}$ on $\{-R, \dots, R\}^d \subset \mathbb{Z}^d$ has entry $1$ if $\sum_{i=1}^d x_i^2 \le N$ and $0$ otherwise. Notation: $\underline{\mathrm{R}}_{\mathbb{C}}$, $\underline{\mathrm{R}}_{\mathbb{R}}$, $\underline{\mathrm{R}}_{\mathrm{S},\mathbb{C}}$, $\underline{\mathrm{R}}_{\mathrm{S},\mathbb{R}}$ for tensor and symmetric border ranks; $\operatorname{rank}_{\mathrm{CP},\mathbb{F}}$ and $\operatorname{rank}_{\mathrm{W},\mathbb{F}}$ for exact CP and weighted Waring ranks over a field $\mathbb{F}$.
+
+## Main results
+
+- **Universal upper bound and $d \ge 8$ (Propositions 2.4, 2.9, Corollary 2.5):** $\underline{\mathrm{R}}_{\mathrm{S},\mathbb{R}}(T_{d,R}) \le R^2 + 1$ for all $d, R \ge 1$. For $d \ge 8$, Lagrange's four-square theorem forces every matrix flattening with at least four axes on each side ($4 \le k \le d - 4$) and all four border ranks to equal $R^2 + 1$, and proves tightness of the Ryzhakov-Oseledets tensor-train bound at every bond.
+- **Sharp border-rank threshold at $d = 7$ (Theorem 3.4, Proposition 3.5):** Although the largest ($3:4$) matrix flattening of $T_{7,R}$ has rank $N + 1 - g(N)$—falling short of $N + 1$ by Legendre's three-square gap count $g(N) = N/6 + O(\log N)$ ($> 0$ for $R \ge 3$), while other splits can have larger deficits—and $1_A$-genericity on $L_3 \times L_3$ fails for $R = 71 \cdot 2^k$, a $1:3:3$ $\Lambda^1$ Koszul flattening with an explicit powers-of-four unimodular left inverse proves $\underline{\mathrm{R}}_{\mathbb{C}}(T_{7,R}) = \underline{\mathrm{R}}_{\mathrm{S},\mathbb{R}}(T_{7,R}) = R^2 + 1$ for all $R \ge 1$.
+- **Low-dimensional border rank and sharpness (Theorems 4.2, 4.5, 4.6, 4.8):** For $d \in \{3,4,5,6\}$ and $R \ge 3$, $\underline{\mathrm{R}}_{\mathrm{S},\mathbb{R}}(T_{d,R}) \le \frac{3}{4}R^2 + \frac{5}{4} < R^2 + 1$. For $d = 6$ and $R = 2^k$ ($k \ge 1$), $\underline{\mathrm{R}}(T_{6,2^k}) = \frac{2}{3}\cdot 4^k + \frac{7}{3}$. For $d \in \{3,4\}$ and $R = 2^k$ ($k \ge 2$), $\underline{\mathrm{R}}_{\mathrm{S},\mathbb{R}}(T_{d,R}) \le \frac{1}{4}R^2 + 3$. At $R = 2$, border rank is $1, 3, 3, 3, 4$ ($d \le 5$) and $5$ ($d \ge 6$).
+- **Strict non-monotonicity and Koszul ceiling (Theorems 4.9, 4.10):** In $d = 5$, $\underline{\mathrm{R}}_{\mathbb{C}}(T_{5,7}) \ge 30 > 24 = \underline{\mathrm{R}}_{\mathrm{S},\mathbb{R}}(T_{5,8})$. Also gives an unconditional ceiling for all $3$-way Koszul flattenings.
+- **Exact CP and weighted Waring ranks (Theorems 5.4, 5.7, 5.8, 5.11, 5.12, 5.14, Corollary 5.9):**
+  - At $R = 2$: $\operatorname{rank}_{\mathrm{CP},\mathbb{F}}(T_{d,2}) = \operatorname{rank}_{\mathrm{W},\mathbb{F}}(T_{d,2}) = 2d - 3$ ($d \ge 4$, $\mathbb{Q}/\mathbb{R}/\mathbb{C}$; arbitrary-field lower bound for every boundary-nonzero filling).
+  - Universal strict separation: $\operatorname{rank}_{\mathrm{CP},\mathbb{F}}(T_{7,R}) \ge R^2 + 6 > R^2 + 1$ ($R \ge 2$, any $\mathbb{F}$), and the exact complex $2\times$ gap $16$ vs. $8$ at $T_{6,3}$.
+  - Joint scaling: for $R \ge 3$ and $d \ge 7$, $\operatorname{rank}_{\mathrm{CP},\mathbb{F}}(T_{d,R})$ and $\operatorname{rank}_{\mathrm{W},\mathbb{F}}(T_{d,R})$ are $\Theta(R^2 d)$ in characteristic $0$, while every boundary-nonzero filling satisfies $\operatorname{rank}_{\mathrm{CP},\mathbb{F}} = \Omega(R^2 d)$ over every field.
+
+## Companion paper
+
+- **Rank Geometry of Lattice Disk Matrices** (two-dimensional case $d = 2$, sub-pixel translations, fillings, annuli, radial polynomials):
+  - Web: https://joshbla.github.io/lattice-disk-matrices/
+  - AI guide (llms.txt): https://joshbla.github.io/lattice-disk-matrices/llms.txt
+  - DOI: https://doi.org/10.5281/zenodo.25515043
